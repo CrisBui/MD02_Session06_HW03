@@ -4,11 +4,9 @@ import java.util.regex.Pattern;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-        String[] plates = new String[0]; // Mảng động ban đầu chưa chứa biển số nào
+        String[] plates = new String[0];
         int choice;
 
-        // Regex định dạng biển số xe: 2 chữ số tỉnh + 1 chữ cái + dấu '-' + 3 chữ số + dấu '.' + 2 chữ số
-        // Ví dụ khớp: 30F-123.45, 51A-999.99
         String plateRegex = "^[0-9]{2}[A-Z]-[0-9]{3}\\.[0-9]{2}$";
 
         do {
@@ -138,13 +136,14 @@ public class Main {
 
                 case 6:
                     System.out.println("Tạm biệt!");
-                    break;
+                    System.exit(0);
+
 
                 default:
                     System.out.println("Lựa chọn không hợp lệ, vui lòng chọn lại mục từ 1 đến 6.");
             }
-        } while (choice != 6);
+        } while (true);
 
-        scanner.close();
+
     }
 }
